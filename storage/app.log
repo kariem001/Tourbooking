@@ -1,0 +1,4 @@
+[2026-12-25 06:34:31.481] ERROR PDOException: SQLSTATE[HY000] [1049] Unknown database 'neviet' {"file":"db.php","line":11}
+[2026-12-25 06:34:31.486] HTTP  GET /neviet/ 500 261.6ms
+[2026-12-25 06:35:28.998] ERROR PDOException: SQLSTATE[HY000] [1049] Unknown database 'neviet' {"file":"db.php","line":11}
+[2026-12-25 06:35:28.999] HTTP  GET /neviet/ 500 8.4ms
