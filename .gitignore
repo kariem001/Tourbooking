@@ -1,0 +1,12 @@
+# bí mật, không bao giờ đưa lên GitHub
+config/config.local.php
+*.key
+*.pem
+*.ppk
+*.key.pub
+
+# dữ liệu phát sinh
+storage/*.log
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess

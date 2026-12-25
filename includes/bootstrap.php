@@ -18,7 +18,7 @@ require_once ROOT_PATH . '/includes/queries.php';
 require_once ROOT_PATH . '/includes/components.php';
 require_once ROOT_PATH . '/includes/layout.php';
 
-session_name('neviet_sid');
+session_name('tourbooking_sid');
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => '/',

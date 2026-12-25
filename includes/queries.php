@@ -108,5 +108,5 @@ function upcoming_departures(int $limit = 5): array
 
 function booking_code(): string
 {
-    return 'NV' . date('ymd') . strtoupper(bin2hex(random_bytes(2)));
+    return 'TB' . date('ymd') . strtoupper(bin2hex(random_bytes(2)));
 }

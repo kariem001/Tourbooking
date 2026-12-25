@@ -1,17 +1,17 @@
--- Nẻo Việt: dữ liệu mẫu. Ngày khởi hành tính theo ngày nhập, nên luôn nằm trong tương lai.
+-- Tourbooking: dữ liệu mẫu. Ngày khởi hành tính theo ngày nhập, nên luôn nằm trong tương lai.
 -- Tài khoản mẫu:
---   admin@neviet.example  / Admin@123   (quản trị viên)
---   staff@neviet.example  / Staff@123   (nhân viên)
---   lan@neviet.example    / Khach@123   (khách hàng)
---   minh@neviet.example   / Khach@123   (khách hàng)
-USE neviet;
+--   admin@tourbooking.example  / Admin@123   (quản trị viên)
+--   staff@tourbooking.example  / Staff@123   (nhân viên)
+--   lan@tourbooking.example    / Khach@123   (khách hàng)
+--   minh@tourbooking.example   / Khach@123   (khách hàng)
+USE tourbooking;
 SET NAMES utf8mb4;
 
 INSERT INTO users (id, full_name, email, phone, password_hash, role) VALUES
-(1, 'Nguyễn Quản Trị', 'admin@neviet.example', '0900000001', '$2y$10$wMLnhz4mSlgt/KROUitjmeuOfs.Nac0H6TsGauYai30vklgQ2cEwW', 'admin'),
-(2, 'Trần Thị Nhân Viên', 'staff@neviet.example', '0900000002', '$2y$10$8svnW9W432ppcd.R7PMeBuFgCpzq/Bx1xRNDmoUn63XfbD1jDTEAS', 'staff'),
-(3, 'Lê Thị Lan', 'lan@neviet.example', '0912345678', '$2y$10$iWDXb2iFJ35WDAczbMlV4.ttP/5I3SWEaKIW9Ews7Y4fp41EBAvt6', 'customer'),
-(4, 'Phạm Quang Minh', 'minh@neviet.example', '0987654321', '$2y$10$iWDXb2iFJ35WDAczbMlV4.ttP/5I3SWEaKIW9Ews7Y4fp41EBAvt6', 'customer');
+(1, 'Nguyễn Quản Trị', 'admin@tourbooking.example', '0900000001', '$2y$10$wMLnhz4mSlgt/KROUitjmeuOfs.Nac0H6TsGauYai30vklgQ2cEwW', 'admin'),
+(2, 'Trần Thị Nhân Viên', 'staff@tourbooking.example', '0900000002', '$2y$10$8svnW9W432ppcd.R7PMeBuFgCpzq/Bx1xRNDmoUn63XfbD1jDTEAS', 'staff'),
+(3, 'Lê Thị Lan', 'lan@tourbooking.example', '0912345678', '$2y$10$iWDXb2iFJ35WDAczbMlV4.ttP/5I3SWEaKIW9Ews7Y4fp41EBAvt6', 'customer'),
+(4, 'Phạm Quang Minh', 'minh@tourbooking.example', '0987654321', '$2y$10$iWDXb2iFJ35WDAczbMlV4.ttP/5I3SWEaKIW9Ews7Y4fp41EBAvt6', 'customer');
 
 INSERT INTO destinations (id, name, slug, region, summary, description) VALUES
 (1, 'Hà Giang', 'ha-giang', 'bac', 'Cao nguyên đá, đèo Mã Pí Lèng và mùa hoa tam giác mạch.',
@@ -84,13 +84,13 @@ INSERT INTO departures (tour_id, depart_date, seats_total) VALUES
 
 -- Đơn đặt tour. departure_id theo thứ tự thêm ở trên (1..14).
 INSERT INTO bookings (code, user_id, departure_id, adults, children, contact_name, contact_phone, contact_email, note, total_price, status, created_at) VALUES
-('NV-DEMO-0001', 3, 12, 2, 0, 'Lê Thị Lan', '0912345678', 'lan@neviet.example', NULL, 5780000, 'completed', DATE_SUB(NOW(), INTERVAL 55 DAY)),
-('NV-DEMO-0002', 4, 13, 2, 1, 'Phạm Quang Minh', '0987654321', 'minh@neviet.example', 'Có một bé 6 tuổi', 8750000, 'completed', DATE_SUB(NOW(), INTERVAL 40 DAY)),
-('NV-DEMO-0003', 3, 14, 3, 0, 'Lê Thị Lan', '0912345678', 'lan@neviet.example', NULL, 7350000, 'completed', DATE_SUB(NOW(), INTERVAL 30 DAY)),
-('NV-DEMO-0004', 4, 1, 2, 0, 'Phạm Quang Minh', '0987654321', 'minh@neviet.example', 'Ăn chay một người', 5780000, 'pending', DATE_SUB(NOW(), INTERVAL 2 DAY)),
-('NV-DEMO-0005', 3, 4, 2, 1, 'Lê Thị Lan', '0912345678', 'lan@neviet.example', NULL, 4570000, 'confirmed', DATE_SUB(NOW(), INTERVAL 4 DAY)),
-('NV-DEMO-0006', 4, 8, 4, 0, 'Phạm Quang Minh', '0987654321', 'minh@neviet.example', NULL, 21960000, 'confirmed', DATE_SUB(NOW(), INTERVAL 6 DAY)),
-('NV-DEMO-0007', 3, 10, 2, 0, 'Lê Thị Lan', '0912345678', 'lan@neviet.example', NULL, 4900000, 'cancelled', DATE_SUB(NOW(), INTERVAL 8 DAY));
+('TB-DEMO-0001', 3, 12, 2, 0, 'Lê Thị Lan', '0912345678', 'lan@tourbooking.example', NULL, 5780000, 'completed', DATE_SUB(NOW(), INTERVAL 55 DAY)),
+('TB-DEMO-0002', 4, 13, 2, 1, 'Phạm Quang Minh', '0987654321', 'minh@tourbooking.example', 'Có một bé 6 tuổi', 8750000, 'completed', DATE_SUB(NOW(), INTERVAL 40 DAY)),
+('TB-DEMO-0003', 3, 14, 3, 0, 'Lê Thị Lan', '0912345678', 'lan@tourbooking.example', NULL, 7350000, 'completed', DATE_SUB(NOW(), INTERVAL 30 DAY)),
+('TB-DEMO-0004', 4, 1, 2, 0, 'Phạm Quang Minh', '0987654321', 'minh@tourbooking.example', 'Ăn chay một người', 5780000, 'pending', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+('TB-DEMO-0005', 3, 4, 2, 1, 'Lê Thị Lan', '0912345678', 'lan@tourbooking.example', NULL, 4570000, 'confirmed', DATE_SUB(NOW(), INTERVAL 4 DAY)),
+('TB-DEMO-0006', 4, 8, 4, 0, 'Phạm Quang Minh', '0987654321', 'minh@tourbooking.example', NULL, 21960000, 'confirmed', DATE_SUB(NOW(), INTERVAL 6 DAY)),
+('TB-DEMO-0007', 3, 10, 2, 0, 'Lê Thị Lan', '0912345678', 'lan@tourbooking.example', NULL, 4900000, 'cancelled', DATE_SUB(NOW(), INTERVAL 8 DAY));
 
 INSERT INTO reviews (tour_id, user_id, rating, comment, status, created_at) VALUES
 (1, 3, 5, 'Cung đường đẹp, tài xế lái chắc tay qua đèo Mã Pí Lèng. Homestay sạch, bữa tối ngon. Lịch trình hơi dày nhưng đáng đi.', 'approved', DATE_SUB(NOW(), INTERVAL 35 DAY)),

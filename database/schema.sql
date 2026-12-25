@@ -1,6 +1,6 @@
--- Nẻo Việt: cấu trúc database. Nhập file này trước, sau đó nhập seed.sql.
-CREATE DATABASE IF NOT EXISTS neviet CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE neviet;
+-- Tourbooking: cấu trúc database. Nhập file này trước, sau đó nhập seed.sql.
+CREATE DATABASE IF NOT EXISTS tourbooking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE tourbooking;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS reviews, bookings, departures, tours, posts, destinations, users;
