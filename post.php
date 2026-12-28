@@ -2,7 +2,7 @@
 require __DIR__ . '/includes/bootstrap.php';
 
 $slug = query_str('slug');
-$p    = $slug !== '' ? fetch_one('SELECT p.*, u.full_name FROM posts p JOIN users u ON u.id = p.author_id WHERE p.slug = ?', [$slug]) : null;
+$p    = $slug !== '' ? fetch_one('SELECT p.*, COALESCE(u.display_name, u.full_name) AS full_name FROM posts p JOIN users u ON u.id = p.author_id WHERE p.slug = ?', [$slug]) : null;
 if (!$p || ($p['status'] !== 'published' && !is_staff())) {
     abort(404, 'Bài viết không tồn tại.');
 }

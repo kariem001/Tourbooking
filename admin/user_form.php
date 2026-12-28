@@ -15,6 +15,7 @@ if (is_post()) {
     $name   = input('full_name');
     $email  = mb_strtolower(input('email'));
     $phone  = input('phone');
+    $username = mb_strtolower(input('username'));
     $role   = isset(ROLES[input('role')]) ? input('role') : 'customer';
     $active = input('is_active') === '1' ? 1 : 0;
     $pass   = (string) ($_POST['password'] ?? '');
@@ -29,6 +30,7 @@ if (is_post()) {
     } elseif ((int) fetch_val('SELECT COUNT(*) FROM users WHERE email = ? AND id <> ?', [$email, (int) ($row['id'] ?? 0)]) > 0) {
         $errors[] = 'Email này đã thuộc về tài khoản khác.';
     }
+    if ($err = username_error($username, (int) ($row['id'] ?? 0))) $errors[] = $err;
     if ($phone !== '' && !valid_phone($phone)) $errors[] = 'Số điện thoại chưa đúng định dạng.';
     if (!$row && mb_strlen($pass) < 8) {
         $errors[] = 'Mật khẩu cần ít nhất 8 ký tự.';
@@ -42,16 +44,17 @@ if (is_post()) {
 
     if (!$errors) {
         $phoneVal = $phone !== '' ? $phone : null;
+        $usernameVal = $username !== '' ? $username : null;
         if ($row) {
-            q('UPDATE users SET full_name = ?, email = ?, phone = ?, role = ?, is_active = ? WHERE id = ?', [$name, $email, $phoneVal, $role, $active, $row['id']]);
+            q('UPDATE users SET full_name = ?, username = ?, email = ?, phone = ?, role = ?, is_active = ? WHERE id = ?', [$name, $usernameVal, $email, $phoneVal, $role, $active, $row['id']]);
             if ($pass !== '') {
                 q('UPDATE users SET password_hash = ?, failed_logins = 0, locked_until = NULL WHERE id = ?', [password_hash($pass, PASSWORD_DEFAULT), $row['id']]);
             }
             app_log('info', 'Sửa người dùng', ['target' => (int) $row['id'], 'role' => $role, 'user' => (int) $me['id']]);
             flash('success', 'Đã lưu người dùng.');
         } else {
-            q('INSERT INTO users (full_name, email, phone, password_hash, role, is_active) VALUES (?, ?, ?, ?, ?, ?)',
-                [$name, $email, $phoneVal, password_hash($pass, PASSWORD_DEFAULT), $role, $active]);
+            q('INSERT INTO users (full_name, username, email, phone, password_hash, role, is_active) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                [$name, $usernameVal, $email, $phoneVal, password_hash($pass, PASSWORD_DEFAULT), $role, $active]);
             app_log('info', 'Thêm người dùng', ['target' => last_id(), 'role' => $role, 'user' => (int) $me['id']]);
             flash('success', 'Đã tạo người dùng.');
         }
@@ -76,6 +79,11 @@ form_errors($errors);
                 <div class="col-md-6">
                     <label class="form-label" for="phone">Số điện thoại</label>
                     <input class="form-control" id="phone" name="phone" type="tel" value="<?= e(val('phone', $row)) ?>">
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="username">Username <span class="text-secondary">(không bắt buộc)</span></label>
+                    <input class="form-control" id="username" name="username" value="<?= e(val('username', $row)) ?>" maxlength="30" autocapitalize="none" spellcheck="false">
+                    <div class="form-text"><?= e(USERNAME_HINT) ?></div>
                 </div>
                 <div class="col-12">
                     <label class="form-label" for="email">Email đăng nhập</label>

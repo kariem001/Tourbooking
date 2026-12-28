@@ -46,7 +46,7 @@ function site_header(string $title, string $nav = '', string $desc = ''): void
                     <?php if ($user): ?>
                         <div class="dropdown">
                             <button class="btn btn-link nav-user dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <?= e($user['full_name']) ?>
+                                <?= e(shown_name($user)) ?>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="<?= e(url('account.php')) ?>">Đơn đặt tour của tôi</a></li>
@@ -109,6 +109,7 @@ function site_footer(): void
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<?= e(asset('js/site.js')) ?>"></script>
+<script src="<?= e(asset('js/auto-images.js')) ?>"></script>
 </body>
 </html>
 <?php

@@ -42,8 +42,8 @@ $role   = query_str('role');
 $where  = ['1 = 1'];
 $params = [];
 if ($q !== '') {
-    $where[] = '(u.full_name LIKE ? OR u.email LIKE ? OR u.phone LIKE ?)';
-    array_push($params, "%{$q}%", "%{$q}%", "%{$q}%");
+    $where[] = '(u.full_name LIKE ? OR u.email LIKE ? OR u.phone LIKE ? OR u.username LIKE ?)';
+    array_push($params, "%{$q}%", "%{$q}%", "%{$q}%", "%{$q}%");
 }
 if (isset(ROLES[$role])) {
     $where[]  = 'u.role = ?';
@@ -76,7 +76,7 @@ page_title_bar('Người dùng', '<a class="btn btn-primary" href="' . e(url('ad
             <?php foreach ($rows as $u): $self = (int) $u['id'] === (int) $me['id']; ?>
                 <tr>
                     <td class="fw-semibold"><a href="<?= e(url('admin/user_form.php?id=' . (int) $u['id'])) ?>"><?= e($u['full_name']) ?></a><?= $self ? ' <span class="badge text-bg-light border">Bạn</span>' : '' ?></td>
-                    <td><?= e($u['email']) ?><?php if ($u['phone']): ?><div class="small text-secondary"><?= e($u['phone']) ?></div><?php endif; ?></td>
+                    <td><?= e($u['email']) ?><?php if ($u['username']): ?><div class="small">@<?= e($u['username']) ?></div><?php endif; ?><?php if ($u['phone']): ?><div class="small text-secondary"><?= e($u['phone']) ?></div><?php endif; ?></td>
                     <td><?= e(ROLES[$u['role']]) ?></td>
                     <td class="text-center"><?= (int) $u['booking_count'] ?></td>
                     <td class="text-secondary"><?= $u['last_login_at'] ? e(fmt_datetime($u['last_login_at'])) : 'Chưa đăng nhập' ?></td>

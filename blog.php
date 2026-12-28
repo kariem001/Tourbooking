@@ -4,7 +4,7 @@ require __DIR__ . '/includes/bootstrap.php';
 $per   = 6;
 $pg    = paginate((int) fetch_val("SELECT COUNT(*) FROM posts WHERE status = 'published'"), $per, query_int('page', 1));
 $posts = fetch_all(
-    "SELECT p.*, u.full_name FROM posts p JOIN users u ON u.id = p.author_id
+    "SELECT p.*, COALESCE(u.display_name, u.full_name) AS full_name FROM posts p JOIN users u ON u.id = p.author_id
      WHERE p.status = 'published' ORDER BY p.published_at DESC LIMIT {$per} OFFSET " . (int) $pg['offset']
 );
 

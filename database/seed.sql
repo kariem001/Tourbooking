@@ -1,6 +1,6 @@
 -- Tourbooking: dữ liệu mẫu. Ngày khởi hành tính theo ngày nhập, nên luôn nằm trong tương lai.
+-- Không có tài khoản quản trị trong file này: tạo trực tiếp trên database (xem README).
 -- Tài khoản mẫu:
---   admin@tourbooking.example  / Admin@123   (quản trị viên)
 --   staff@tourbooking.example  / Staff@123   (nhân viên)
 --   lan@tourbooking.example    / Khach@123   (khách hàng)
 --   minh@tourbooking.example   / Khach@123   (khách hàng)
@@ -8,7 +8,6 @@ USE tourbooking;
 SET NAMES utf8mb4;
 
 INSERT INTO users (id, full_name, email, phone, password_hash, role) VALUES
-(1, 'Nguyễn Quản Trị', 'admin@tourbooking.example', '0900000001', '$2y$10$wMLnhz4mSlgt/KROUitjmeuOfs.Nac0H6TsGauYai30vklgQ2cEwW', 'admin'),
 (2, 'Trần Thị Nhân Viên', 'staff@tourbooking.example', '0900000002', '$2y$10$8svnW9W432ppcd.R7PMeBuFgCpzq/Bx1xRNDmoUn63XfbD1jDTEAS', 'staff'),
 (3, 'Lê Thị Lan', 'lan@tourbooking.example', '0912345678', '$2y$10$iWDXb2iFJ35WDAczbMlV4.ttP/5I3SWEaKIW9Ews7Y4fp41EBAvt6', 'customer'),
 (4, 'Phạm Quang Minh', 'minh@tourbooking.example', '0987654321', '$2y$10$iWDXb2iFJ35WDAczbMlV4.ttP/5I3SWEaKIW9Ews7Y4fp41EBAvt6', 'customer');
@@ -98,11 +97,11 @@ INSERT INTO reviews (tour_id, user_id, rating, comment, status, created_at) VALU
 (5, 3, 5, 'Dậy lúc 4 giờ để săn mây ở Cầu Đất rất đáng, trời quang nên lên hình đẹp. Xe đón trả đúng giờ.', 'pending', DATE_SUB(NOW(), INTERVAL 3 DAY));
 
 INSERT INTO posts (author_id, title, slug, excerpt, content, status, published_at) VALUES
-(1, 'Đi Hà Giang tháng nào đẹp nhất?', 'di-ha-giang-thang-nao-dep-nhat',
+(2, 'Đi Hà Giang tháng nào đẹp nhất?', 'di-ha-giang-thang-nao-dep-nhat',
  'Mỗi mùa ở Hà Giang có một vẻ riêng, nhưng cuối thu là thời điểm nhiều người chọn nhất. Đây là so sánh ngắn để bạn chọn ngày đi.',
  'Tháng 9 đến tháng 11 là mùa lúa chín và hoa tam giác mạch, đường khô nên di chuyển thuận lợi. Đây cũng là mùa đông khách nhất, bạn nên đặt tour trước ít nhất ba tuần.\n\nTháng 3 đến tháng 5 là mùa hoa đào, hoa lê nở dọc đường. Thời tiết mát, ít khách hơn mùa thu.\n\nTháng 6 đến tháng 8 có mưa lớn, đường đèo dễ sạt lở. Nếu buộc phải đi mùa này, hãy chọn tour có xe và tài xế quen đường, và theo dõi dự báo trước ngày đi.',
  'published', DATE_SUB(NOW(), INTERVAL 12 DAY)),
-(1, 'Chuẩn bị hành lý cho chuyến đi vùng núi', 'chuan-bi-hanh-ly-cho-chuyen-di-vung-nui',
+(2, 'Chuẩn bị hành lý cho chuyến đi vùng núi', 'chuan-bi-hanh-ly-cho-chuyen-di-vung-nui',
  'Danh sách đồ cần mang khi đi Hà Giang, Sa Pa hoặc Đà Lạt: nhẹ, đủ ấm và không thừa.',
  'Vùng núi lạnh vào sáng sớm và tối, nhưng giữa trưa có thể nắng. Mặc theo lớp: áo thun, áo giữ nhiệt mỏng, áo khoác chắn gió.\n\nGiày có đế bám tốt quan trọng hơn giày đẹp. Mang thêm một đôi tất khô và túi nilon đựng đồ ướt.\n\nThuốc cá nhân, sạc dự phòng và bản sao giấy tờ tùy thân nên để trong túi xách tay, không bỏ vào vali gửi.',
  'published', DATE_SUB(NOW(), INTERVAL 6 DAY)),

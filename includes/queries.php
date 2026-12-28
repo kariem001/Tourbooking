@@ -88,7 +88,7 @@ function departures_for_tour(int $tourId, bool $futureOnly = true): array
 function approved_reviews(int $tourId, int $limit = 20): array
 {
     return fetch_all(
-        "SELECT r.*, u.full_name FROM reviews r JOIN users u ON u.id = r.user_id
+        "SELECT r.*, COALESCE(u.display_name, u.full_name) AS full_name FROM reviews r JOIN users u ON u.id = r.user_id
          WHERE r.tour_id = ? AND r.status = 'approved' ORDER BY r.created_at DESC LIMIT " . (int) $limit,
         [$tourId]
     );

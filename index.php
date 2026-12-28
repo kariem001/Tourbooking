@@ -7,10 +7,10 @@ $tourCount = (int) fetch_val("SELECT COUNT(*) FROM tours WHERE status = 'publish
 $depCount  = (int) fetch_val("SELECT COUNT(*) FROM departures d JOIN tours t ON t.id = d.tour_id WHERE t.status = 'published' AND d.depart_date > CURDATE()");
 $dests     = fetch_all("SELECT dst.*, (SELECT COUNT(*) FROM tours t WHERE t.destination_id = dst.id AND t.status = 'published') AS tour_count
                         FROM destinations dst ORDER BY tour_count DESC, dst.name ASC LIMIT 6");
-$reviews   = fetch_all("SELECT r.*, u.full_name, t.title AS tour_title, t.slug AS tour_slug
+$reviews   = fetch_all("SELECT r.*, COALESCE(u.display_name, u.full_name) AS full_name, t.title AS tour_title, t.slug AS tour_slug
                         FROM reviews r JOIN users u ON u.id = r.user_id JOIN tours t ON t.id = r.tour_id
                         WHERE r.status = 'approved' AND t.status = 'published' ORDER BY r.created_at DESC LIMIT 3");
-$posts     = fetch_all("SELECT p.*, u.full_name FROM posts p JOIN users u ON u.id = p.author_id
+$posts     = fetch_all("SELECT p.*, COALESCE(u.display_name, u.full_name) AS full_name FROM posts p JOIN users u ON u.id = p.author_id
                         WHERE p.status = 'published' ORDER BY p.published_at DESC LIMIT 3");
 
 $months = [];

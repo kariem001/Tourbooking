@@ -4,6 +4,24 @@ declare(strict_types=1);
 const MAX_FAILED_LOGINS = 5;
 const LOCK_MINUTES = 10;
 
+const USERNAME_PATTERN = '/^[a-z0-9_.]{3,30}$/D';
+const USERNAME_HINT = '3–30 ký tự: chữ không dấu, số, dấu chấm hoặc gạch dưới.';
+
+/** Trả về thông báo lỗi, hoặc null nếu dùng được. Để trống là hợp lệ. */
+function username_error(string $username, int $ignoreId = 0): ?string
+{
+    if ($username === '') {
+        return null;
+    }
+    if (!preg_match(USERNAME_PATTERN, $username)) {
+        return 'Username cần ' . USERNAME_HINT;
+    }
+    if ((int) fetch_val('SELECT COUNT(*) FROM users WHERE username = ? AND id <> ?', [$username, $ignoreId]) > 0) {
+        return 'Username này đã có người dùng.';
+    }
+    return null;
+}
+
 /** Quyền theo vai trò. admin có tất cả; nhân viên không xóa dữ liệu, không quản lý người dùng. */
 const PERMISSIONS = [
     'admin' => ['*'],
@@ -18,14 +36,23 @@ function current_user(): ?array
         return null;
     }
     if (!array_key_exists($uid, $cache)) {
-        $u = fetch_one('SELECT id, full_name, email, phone, role, is_active FROM users WHERE id = ?', [$uid]);
+        $u = fetch_one('SELECT * FROM users WHERE id = ?', [$uid]);
         if (!$u || !(int) $u['is_active']) {
             $u = null;
             unset($_SESSION['uid']);
         }
+        if ($u) {
+            unset($u['password_hash']);
+        }
         $cache[$uid] = $u;
     }
     return $cache[$uid];
+}
+
+/** Tên hiển thị trên web; chưa đặt thì dùng họ và tên. */
+function shown_name(array $u): string
+{
+    return (string) (($u['display_name'] ?? '') ?: $u['full_name']);
 }
 
 function login_user(array $u): void
@@ -52,12 +79,14 @@ function logout_user(): void
  * Thử đăng nhập. Trả về [user|null, thông báo lỗi|null].
  * Khóa tạm tài khoản sau nhiều lần sai liên tiếp.
  */
-function attempt_login(string $email, string $password): array
+function attempt_login(string $login, string $password): array
 {
-    $u = fetch_one('SELECT * FROM users WHERE email = ?', [$email]);
+    // Có @ thì là email, không thì là username (username không được chứa @).
+    $column = str_contains($login, '@') ? 'email' : 'username';
+    $u = fetch_one("SELECT * FROM users WHERE {$column} = ?", [$login]);
     if (!$u) {
-        app_log('warn', 'Đăng nhập sai: email không tồn tại', ['email' => $email]);
-        return [null, 'Email hoặc mật khẩu không đúng.'];
+        app_log('warn', 'Đăng nhập sai: tài khoản không tồn tại', ['login' => $login]);
+        return [null, 'Email/username hoặc mật khẩu không đúng.'];
     }
     if ($u['locked_until'] && strtotime($u['locked_until']) > time()) {
         $left = (int) ceil((strtotime($u['locked_until']) - time()) / 60);
@@ -72,7 +101,7 @@ function attempt_login(string $email, string $password): array
             q('UPDATE users SET failed_logins = ? WHERE id = ?', [$fails, $u['id']]);
         }
         app_log('warn', 'Đăng nhập sai mật khẩu', ['user' => (int) $u['id'], 'lan' => $fails]);
-        return [null, 'Email hoặc mật khẩu không đúng.'];
+        return [null, 'Email/username hoặc mật khẩu không đúng.'];
     }
     if (!(int) $u['is_active']) {
         return [null, 'Tài khoản đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên.'];

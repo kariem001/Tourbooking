@@ -7,11 +7,11 @@ if (current_user()) {
 }
 
 $error = null;
-$email = '';
+$login = '';
 if (is_post()) {
     csrf_verify();
-    $email = mb_strtolower(input('email'));
-    [$u, $error] = attempt_login($email, (string) ($_POST['password'] ?? ''));
+    $login = mb_strtolower(input('login'));
+    [$u, $error] = attempt_login($login, (string) ($_POST['password'] ?? ''));
     if ($u) {
         login_user($u);
         redirect($next);
@@ -29,8 +29,8 @@ site_header('Đăng nhập', '');
                 <?= csrf_field() ?>
                 <input type="hidden" name="next" value="<?= e($next) ?>">
                 <div class="mb-3">
-                    <label class="form-label" for="email">Email</label>
-                    <input class="form-control" id="email" name="email" type="email" value="<?= e($email) ?>" autocomplete="username" required autofocus>
+                    <label class="form-label" for="login">Email hoặc username</label>
+                    <input class="form-control" id="login" name="login" type="text" value="<?= e($login) ?>" autocapitalize="none" spellcheck="false" autocomplete="username" required autofocus>
                 </div>
                 <div class="mb-4">
                     <label class="form-label" for="password">Mật khẩu</label>

@@ -11,6 +11,7 @@ if (is_post()) {
     $name  = input('full_name');
     $email = mb_strtolower(input('email'));
     $phone = input('phone');
+    $username = mb_strtolower(input('username'));
     $pass  = (string) ($_POST['password'] ?? '');
 
     if (mb_strlen($name) < 2 || mb_strlen($name) > 120) {
@@ -20,6 +21,9 @@ if (is_post()) {
         $errors[] = 'Email chưa hợp lệ.';
     } elseif ((int) fetch_val('SELECT COUNT(*) FROM users WHERE email = ?', [$email]) > 0) {
         $errors[] = 'Email này đã được đăng ký. Hãy đăng nhập hoặc dùng email khác.';
+    }
+    if ($err = username_error($username)) {
+        $errors[] = $err;
     }
     if ($phone !== '' && !valid_phone($phone)) {
         $errors[] = 'Số điện thoại chưa đúng định dạng.';
@@ -31,8 +35,8 @@ if (is_post()) {
     }
 
     if (!$errors) {
-        q("INSERT INTO users (full_name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, 'customer')",
-            [$name, $email, $phone !== '' ? $phone : null, password_hash($pass, PASSWORD_DEFAULT)]);
+        q("INSERT INTO users (full_name, username, email, phone, password_hash, role) VALUES (?, ?, ?, ?, ?, 'customer')",
+            [$name, $username !== '' ? $username : null, $email, $phone !== '' ? $phone : null, password_hash($pass, PASSWORD_DEFAULT)]);
         $u = fetch_one('SELECT * FROM users WHERE id = ?', [last_id()]);
         app_log('info', 'Đăng ký tài khoản', ['user' => (int) $u['id']]);
         login_user($u);
@@ -53,6 +57,11 @@ site_header('Tạo tài khoản', '');
                 <div class="mb-3">
                     <label class="form-label" for="full_name">Họ và tên</label>
                     <input class="form-control" id="full_name" name="full_name" value="<?= e(val('full_name')) ?>" autocomplete="name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="username">Username <span class="text-secondary">(không bắt buộc)</span></label>
+                    <input class="form-control" id="username" name="username" value="<?= e(val('username')) ?>" maxlength="30" autocapitalize="none" spellcheck="false">
+                    <div class="form-text"><?= e(USERNAME_HINT) ?></div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="email">Email</label>

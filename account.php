@@ -31,6 +31,14 @@ if (is_post()) {
         $tab   = 'profile';
         $name  = input('full_name');
         $phone = input('phone');
+        $username = mb_strtolower(input('username'));
+        $display  = input('display_name');
+        if ($err = username_error($username, (int) $user['id'])) {
+            $errors[] = $err;
+        }
+        if ($display !== '' && (mb_strlen($display) < 2 || mb_strlen($display) > 60)) {
+            $errors[] = 'Tên hiển thị cần từ 2 đến 60 ký tự.';
+        }
         if (mb_strlen($name) < 2 || mb_strlen($name) > 120) {
             $errors[] = 'Họ tên cần từ 2 đến 120 ký tự.';
         }
@@ -38,7 +46,8 @@ if (is_post()) {
             $errors[] = 'Số điện thoại chưa đúng định dạng.';
         }
         if (!$errors) {
-            q('UPDATE users SET full_name = ?, phone = ? WHERE id = ?', [$name, $phone !== '' ? $phone : null, $user['id']]);
+            q('UPDATE users SET full_name = ?, username = ?, display_name = ?, phone = ? WHERE id = ?',
+                [$name, $username !== '' ? $username : null, $display !== '' ? $display : null, $phone !== '' ? $phone : null, $user['id']]);
             flash('success', 'Đã cập nhật thông tin.');
             redirect('account.php?tab=profile');
         }
@@ -70,13 +79,13 @@ $bookings = fetch_all(
      WHERE b.user_id = ? ORDER BY b.created_at DESC',
     [$user['id']]
 );
-$me = fetch_one('SELECT full_name, email, phone FROM users WHERE id = ?', [$user['id']]);
+$me = fetch_one('SELECT * FROM users WHERE id = ?', [$user['id']]);
 
 site_header('Tài khoản', '');
 ?>
 <main id="main" class="container page">
     <div class="page-head">
-        <h1 class="display-title display-title--sm">Xin chào, <?= e($user['full_name']) ?></h1>
+        <h1 class="display-title display-title--sm">Xin chào, <?= e(shown_name($user)) ?></h1>
     </div>
     <ul class="nav nav-tabs mb-4">
         <li class="nav-item"><a class="nav-link<?= $tab === 'bookings' ? ' active' : '' ?>" href="<?= e(url('account.php')) ?>">Đơn đặt tour (<?= count($bookings) ?>)</a></li>
@@ -115,6 +124,16 @@ site_header('Tài khoản', '');
                     <div class="mb-3">
                         <label class="form-label" for="email">Email đăng nhập</label>
                         <input class="form-control" id="email" value="<?= e($me['email']) ?>" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="username">Username</label>
+                        <input class="form-control" id="username" name="username" value="<?= e(val('username', $me)) ?>" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false">
+                        <div class="form-text">Dùng để đăng nhập. <?= e(USERNAME_HINT) ?></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="display_name">Tên hiển thị</label>
+                        <input class="form-control" id="display_name" name="display_name" value="<?= e(val('display_name', $me)) ?>" maxlength="60">
+                        <div class="form-text">Hiện trên web và đánh giá. Để trống thì dùng họ và tên.</div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="full_name">Họ và tên</label>

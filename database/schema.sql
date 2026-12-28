@@ -9,6 +9,8 @@ SET FOREIGN_KEY_CHECKS = 1;
 CREATE TABLE users (
     id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     full_name     VARCHAR(120) NOT NULL,
+    display_name  VARCHAR(60)  NULL,
+    username      VARCHAR(30)  NULL,
     email         VARCHAR(160) NOT NULL,
     phone         VARCHAR(20)  NULL,
     password_hash VARCHAR(255) NOT NULL,
@@ -18,6 +20,7 @@ CREATE TABLE users (
     locked_until  DATETIME     NULL,
     last_login_at DATETIME     NULL,
     created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_users_username (username),
     UNIQUE KEY uq_users_email (email),
     KEY idx_users_role (role)
 ) ENGINE = InnoDB;

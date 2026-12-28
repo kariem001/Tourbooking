@@ -36,7 +36,7 @@ if [ -z "$(mysql -N -e "SHOW DATABASES LIKE 'tourbooking'")" ]; then
     mysql < "$APP/database/schema.sql"
     mysql < "$APP/database/seed.sql"
     log "Đổi mật khẩu mẫu (mật khẩu trong README ai cũng đọc được)"
-    for who in admin staff lan minh; do
+    for who in staff lan minh; do
         PASS="$(openssl rand -base64 12)"
         HASH="$(php -r 'echo password_hash($argv[1], PASSWORD_DEFAULT);' -- "$PASS")"
         mysql tourbooking -e "UPDATE users SET password_hash='$HASH' WHERE email='$who@tourbooking.example'"

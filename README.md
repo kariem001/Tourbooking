@@ -15,10 +15,16 @@ Lưu ý: `schema.sql` xoá và tạo lại các bảng. Cần internet để t�
 ## Tài khoản mẫu (đổi hoặc xoá trước khi đưa lên mạng)
 | Email | Mật khẩu | Vai trò |
 |---|---|---|
-| admin@tourbooking.example | Admin@123 | Quản trị: toàn quyền |
 | staff@tourbooking.example | Staff@123 | Nhân viên: không xoá tour/điểm đến/bài/đánh giá, không quản lý người dùng |
 | lan@tourbooking.example | Khach@123 | Khách |
 | minh@tourbooking.example | Khach@123 | Khách |
+
+### Tài khoản quản trị
+Code không chứa tài khoản quản trị. Đăng ký một tài khoản trên web, rồi chạy trong phpMyAdmin:
+
+    UPDATE users SET role = 'admin' WHERE username = 'ten_cua_ban';
+
+Database cũ (chưa có cột `username`): chạy `database/add_username.sql` một lần.
 
 Trước khi nộp: đặt `'debug' => false` và sửa tên, hotline, địa chỉ trong `config/config.php`.
 
